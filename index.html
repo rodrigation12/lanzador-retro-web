@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanzador Retro</title>
+<meta name="description" content="Juega en el navegador a tus juegos de consolas clásicas. Los juegos no salen de tu equipo.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cabecera">
+  <h1>Lanzador Retro</h1>
+  <div class="acciones">
+    <label class="boton principal" for="elegir">Añadir juegos</label>
+    <input id="elegir" type="file" multiple hidden>
+    <label class="interruptor"><input id="crt" type="checkbox"> Filtro CRT</label>
+  </div>
+</header>
+
+<main id="biblioteca">
+  <div class="filtros">
+    <label class="oculto" for="buscar">Buscar juego</label>
+    <input id="buscar" type="search" placeholder="Buscar juego…" autocomplete="off">
+    <label class="oculto" for="consola">Consola</label>
+    <select id="consola"><option value="">Todas las consolas</option></select>
+  </div>
+  <p id="estado" role="status" aria-live="polite"></p>
+  <section id="vacio" class="vacio" hidden>
+    <p>Aún no hay juegos. Pulsa <strong>Añadir juegos</strong> o arrástralos aquí.</p>
+    <p class="nota">Funciona con NES, SNES, Game Boy, GBC, GBA, Nintendo DS, N64, Mega Drive, Master System, Game Gear, PlayStation, PC Engine, Atari, Neo Geo Pocket, WonderSwan, Virtual Boy y arcade.
+      Los juegos se guardan solo en este navegador: no se suben a ningún sitio.</p>
+  </section>
+  <ul id="lista" class="lista"></ul>
+</main>
+
+<section id="juego" hidden>
+  <div class="barra">
+    <button id="volver" class="boton" type="button">← Volver a la biblioteca</button>
+    <span id="titulo"></span>
+  </div>
+  <div id="pantalla"><div id="emulador"></div></div>
+</section>
+
+<dialog id="preguntar">
+  <form method="dialog">
+    <p id="preguntaTexto"></p>
+    <label for="preguntaConsola">Consola</label>
+    <select id="preguntaConsola"></select>
+    <div class="botones">
+      <button class="boton" value="cancelar" type="submit">Saltar</button>
+      <button class="boton principal" value="ok" type="submit">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
